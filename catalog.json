@@ -417,10 +417,10 @@
     {
       "name": "SURGE",
       "full_name": "Site-reliability Unified Response & Guided Engineering",
-      "version": "2.11.6",
+      "version": "2.12.0",
       "stage": "ops",
       "owner": "Keith Rodgers",
-      "last_updated": "2026-11-18",
+      "last_updated": "2026-11-30",
       "date_added": "2026-03-02",
       "description": "SURGE is a site reliability agent that classifies JIRA issues by type, then routes investigation across 11 domains: CloudWatch app logs (core/portal/ws/interop), Automate Scheduler job history, AWS infrastructure performance, MySQL/RDS database queries, X-Ray traces, cloud integrations (Healthwise/DataVisor/interop), VPC networking, SSO authentication, certificate management, code context, and OCI infrastructure (MP/CPMP). Use when any production issue needs structured, multi-domain investigation.",
       "key_features": [
@@ -502,10 +502,10 @@
     {
       "name": "DISPATCH",
       "full_name": "Directed Intelligent System for Planning, Action, and Task Coordination in Healthcare",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "stage": "ops",
       "owner": "Keith Rodgers",
-      "last_updated": "2026-03-23",
+      "last_updated": "2026-11-30",
       "date_added": "2026-03-04",
       "description": "DISPATCH is an operations orchestrator that takes customer operational requests, discovers available tools and Jenkins pipelines, creates step-by-step execution plans, and guides ops engineers through each action with approval gates. Deep expertise in networking, traditional systems analysis, and infrastructure operations.",
       "key_features": [
