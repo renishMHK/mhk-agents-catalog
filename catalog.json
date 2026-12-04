@@ -442,26 +442,65 @@
     {
       "name": "SCOPE",
       "full_name": "Scheduler Check and Operational Performance Evaluator",
-      "version": "1.6.11",
+      "version": "2.1.0",
       "stage": "ops",
       "owner": "Tara Jaikaeo",
-      "last_updated": "2026-10-16",
+      "last_updated": "2026-12-04",
       "date_added": "2026-09-14",
-      "description": "Read-only Skybot health auditor. Given an agent name or agent group, proves executable-job membership, retrieves exact scheduler-run logs, uses bounded CloudWatch correlation, and collects approved client-server log evidence.",
+      "description": "Read-only Skybot batch-job health auditor with 11-step mandatory pipeline: scheduler collection, SSH client inspection (JARs, Java, manifests), backend application log review (per-job purpose, root cause, resolution), CloudWatch scheduler log extraction (full JAR commands, operational paths, configs), repository verification, cross-environment comparison, and per-job evidence reports.",
       "key_features": [
         "Builds an environment-bounded executable-job inventory from Skybot Where Used and read-only Automation RDS evidence",
         "Correlates each job with its exact latest Skybot run and exact scheduler log",
         "Separates scheduler, runner, and application evidence and prevents success claims from scheduler completion alone",
         "Escalates only observed client paths for bounded, read-only surge-skill inspection via ssh-connect",
+        "MANDATORY: Reviews backend application logs on servers using paths from Skybot scheduler logs — produces per-job summaries with job purpose, command used, root cause for failures, and resolution options",
         "Reports evidence-based migration and configuration recommendations without changing scheduler or client state",
         "Verifies scheduler definitions and effective YAML/default settings when supplied",
         "Resolves the correct Skybot URL from current scheduler documentation instead of assuming LOWER us-east-2",
-        "Analyzes legacy commands_json shell wrappers for JAR, Java version, JVM options, configuration files, and forwarded arguments"
+        "Analyzes legacy commands_json shell wrappers for JAR, Java version, JVM options, configuration files, and forwarded arguments",
+        "MANDATORY: Provides per-job resolution and upgrade steps for failing/legacy jobs — references Confluence job-config guide, migration patterns from cp-product-scheduler-times/client-configs/custom-scripts/java-config repos, and best practices for YAML creation, Java 21 migration, and command_set upgrades",
+        "Retrieves Skybot scheduler logs from CloudWatch Logs (/skybot/scheduler/joblogs) as supplemental evidence when UI logs are unavailable or for historical correlation",
+        "Assigns a deterministic P1-P4 priority to every job with reasons, shown in each job's report header",
+        "MANDATORY when legacy jobs are found: plans and opens draft upgrade PRs (custom-scripts wrappers, client-configs YAML, scheduler-times XML) preserving behavior, with risks and deploy order; PR links at the top of the full report",
+        "CloudWatch coverage with full pagination across the retention window and per-job CAPTURED / NOT_RUN_IN_WINDOW / NOT_SCHEDULED / MISSING_FROM_CLOUDWATCH status"
       ],
       "usage": [
         "scope agent HPICPINT1 --client ExampleClient --envid UAT1 --target-version 4.1 --window 24h",
         "scope group cp_cte_bww_cu --client ExampleClient --envid UAT1 --target-version 4.1 --window 24h",
         "Check all UAT1 jobs for HPICPINT1 and summarize failures"
+      ]
+    },
+    {
+      "name": "RADAR",
+      "full_name": "Release Artifact & Dataset Audit Reporter",
+      "version": "1.1.0",
+      "stage": "ops",
+      "owner": "Venkatesh Sudireddy",
+      "last_updated": "2026-12-04",
+      "date_added": "2026-12-04",
+      "description": "Read-only pre-release audit for Spago and Knowage BI. Datamart mode diffs source vs target datamart branches (model changes, retrofit gaps, conflicts) and deployed vs built datamart/batch JARs. BI-datasets mode validates saved QBE queries/Knowage datasets against the target datamart model and canned jrxml report SQL against the medhok schema, with impact, risk, and resolution steps.",
+      "key_features": [
+        "Resolves Spago vs Knowage and the BI host per client and environment from deploy.properties",
+        "Diffs datamart Hibernate models between source and target refs, module by module, classifying BREAKING, INCOMPATIBLE and INFO changes including renames",
+        "Finds retrofit gaps: commits in the current version whose content is missing or partial in the upgrade, verified by content and not just patch-id",
+        "Flags conflicting changes where both sides modified the same entity or member",
+        "Compares deployed datamart.jar files (over ssh-connect) against the source ref (drift) and the S3 target build (upgrade delta), including Knowage .sbimodel tables and columns",
+        "Compares batch datamart and extract JARs: entries, MANIFEST Build-Jdk, public API via javap, and bundled dependency versions",
+        "Exports saved Spago QBE queries and Knowage SbiQbeDataSet datasets with PHI literals removed on the host",
+        "Resolves every saved-query field path against the datamart its document uses and classifies BROKEN_BY_UPGRADE, BROKEN_IN_BOTH, FIXED_BY_UPGRADE and JOIN_COLUMN_MISMATCH, with the explaining model change",
+        "Detects known Knowage migration defects (null configLabel, non-empty join graph) read-only",
+        "Validates canned Jasper jrxml report SQL against the medhok schema for missing tables and columns",
+        "Produces executive summary plus per-item details with specific resolution steps",
+        "Keeps SCOPE's Skybot, RDS, CloudWatch and SSH connection layer for discovering batch JARs and their run commands",
+        "Validates every table, column and type each datamart maps against the real medhok schema (missing table/column, incompatible type), labelled NEW, PRE_EXISTING or FIXED_BY_TARGET against the current environment",
+        "Compares current vs target medhok schemas (removed, added, type-changed, rename candidates) and cross-references every change with the canned reports and datamart mappings that use it",
+        "Builds a deployed-artifact manifest (sha256 per folder, backups, release-managed or not) and matches every deployed jar to the git ref it was built from",
+        "Assigns a deterministic HIGH/MEDIUM/LOW/NONE deployment risk to every datamart module and produces an ordered action plan",
+        "Records run timing (measured vs reconstructed) and compares actual effort with the CPSUP-73940/73941 baselines and targets"
+      ],
+      "usage": [
+        "radar --client <CLIENT> --envid <ENVID> --mode datamart|bi-datasets|all --source-ref <ref> --target-ref <ref> [--target-release <s3 release>] --out-dir <dir>",
+        "python3 run_metadata.py start|step|end --file $OUT/run-metadata.json ...  # effort evidence"
       ]
     },
     {
