@@ -440,6 +440,31 @@
       ]
     },
     {
+      "name": "DESK",
+      "full_name": "Daily Engineering Support Kit",
+      "version": "1.0.0",
+      "stage": "ops",
+      "owner": "MHK Dev Team",
+      "last_updated": "2026-12-07",
+      "date_added": "2026-12-07",
+      "description": "DESK helps Cloud Platform engineers work the CPSUP/MPSUP queues: /ticket creates Jira tickets, epics and stories in the right project, queue, customer and environment; /triage turns a ticket into an evidence-backed delivery plan with parallel read-only specialists and a critic; /daily triages new work in the team queues and reviews your own open tickets in parallel, then returns one brief of decisions and ready-to-approve actions. Everything is draft-only until you approve, and operational steps must use pipelines from the cp-cloud-platform-engineering pipeline catalog.",
+      "key_features": [
+        "/ticket: routing table for CPSUP/CLOUD (queue, team, request type, customer, env), dry-run validation against the live create screen, epics with child stories, SEN CA and multi-team runbook patterns, quick capture of several items at once",
+        "/triage: parallel read-only specialists (context, infra, code/config) plus an adversarial critic; every step names its approved pipeline or says 'no approved pipeline'",
+        "/daily: intake ordered by due date, priority and wait time, with a per-user ledger so triaged tickets only return when they change; '--mine' flags your overdue, waiting-on-you and idle tickets",
+        "Shared guardrails with the team's known traps (regions, DR hosts, backups, certs, Skybot, Java 21) that every agent reads",
+        "Uses your own Jira API token; per-user settings in ~/.claude/desk/config.json"
+      ],
+      "usage": [
+        "/daily",
+        "/daily approve A1-A3",
+        "/triage CPSUP-78683",
+        "/triage queue",
+        "/ticket SE request: expand /opt on BCBSNC PROD1 BATCH to 200 GiB",
+        "/ticket capture: CLOUD epic for Kinesis consumers with 3 stories"
+      ]
+    },
+    {
       "name": "SCOPE",
       "full_name": "Scheduler Check and Operational Performance Evaluator",
       "version": "2.1.0",
