@@ -467,23 +467,25 @@
     {
       "name": "INBOX",
       "full_name": "Outlook and Teams Inbox Assistant",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "stage": "ops",
       "owner": "MHK Dev Team",
-      "last_updated": "2026-12-29",
+      "last_updated": "2026-12-30",
       "date_added": "2026-12-29",
-      "description": "Outlook and Teams skills - summarize your Outlook inbox (/email-summary), summarize your Teams chats (/teams-summary), and send a Teams chat message after you approve the exact text in a pop-up (/teams-send). Uses your own Microsoft sign-in. macOS only.",
+      "description": "Outlook and Teams skills - summarize your Outlook inbox (/email-summary), summarize your Teams chats (/teams-summary), send a Teams chat message after you approve the exact text in a pop-up (/teams-send), and question a read-only Claude from your phone through your own Teams chat (/oncall). Uses your own Microsoft sign-in. macOS only.",
       "key_features": [
         "/email-summary: what needs you, what is worth knowing, and a count of automated mail. Read-only",
         "/teams-summary: who is waiting on you across 1:1, group and meeting chats. Read-only; team channels are not covered",
         "/teams-send: sends one chat message, only after you click Send in a macOS pop-up showing the recipient and full text",
+        "/oncall: ask a read-only Claude questions from your phone through your own Teams chat, while your Mac stays on",
         "Uses your own Microsoft sign-in, stored in the macOS Keychain. No shared account, app registration or secret"
       ],
       "usage": [
         "/email-summary",
         "/email-summary 3d",
         "/teams-summary unread",
-        "/teams-send <person> <message>"
+        "/teams-send <person> <message>",
+        "/oncall"
       ]
     },
     {
