@@ -467,7 +467,7 @@
     {
       "name": "INBOX",
       "full_name": "Outlook and Teams Inbox Assistant",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "stage": "ops",
       "owner": "MHK Dev Team",
       "last_updated": "2026-12-30",
