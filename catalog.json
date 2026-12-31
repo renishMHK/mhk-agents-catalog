@@ -467,10 +467,10 @@
     {
       "name": "INBOX",
       "full_name": "Outlook and Teams Inbox Assistant",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "stage": "ops",
       "owner": "MHK Dev Team",
-      "last_updated": "2026-12-30",
+      "last_updated": "2026-12-31",
       "date_added": "2026-12-29",
       "description": "Outlook and Teams skills - summarize your Outlook inbox (/email-summary), summarize your Teams chats (/teams-summary), send a Teams chat message after you approve the exact text in a pop-up (/teams-send), and question a read-only Claude from your phone through your own Teams chat (/oncall). Uses your own Microsoft sign-in. macOS only.",
       "key_features": [
